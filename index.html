@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Phaser 3 TypeScript Starter</title>
+    <meta charset="utf-8" />
+    <style>
+        @font-face {
+            font-family: 'Pixel';
+            src: url('/assets/fonts/SHPinscher-Regular.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        * {
+            font-family: 'Pixel';
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #000;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        .html-menu {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+        .menu-option {
+            padding: 15px 30px;
+            font-size: 32px;
+            color: white;
+            background: transparent;
+            transition: all 0.2s;
+        }
+
+        .menu-option.selected {
+            background: gold;
+            color: black;
+            font-weight: bold;
+        }
+
+        .arrow {
+            position: absolute;
+            font-size: 32px;
+            color: gold;
+            top: calc(36%);
+            left: calc(20%);
+            transition: top 0.2s ease;
+            pointer-events: none;
+        }
+
+        .arrow-options2 {
+            position: absolute;
+            font-size: 32px;
+            color: gold;
+            top: calc(36%);
+            left: calc(20%);
+            transition: top 0.2s ease;
+            pointer-events: none;
+        }
+
+        .titulo-game {
+            font-size: 60px;
+            color: gold;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .html-options {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            flex-direction: column;
+            text-align: center;
+            font-family: sans-serif;
+        }
+
+        .action-menu {
+            position: fixed;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 825px;
+            max-width: 825px;
+            background-color: #362d3e;
+            border: 8px solid #c73625;
+            font-size: 32px;
+            color: white;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            font-family: 'Pixel';
+            pointer-events: auto;
+            z-index: 1000;
+            border-radius: 10px;
+            outline: 2px solid black;
+        }
+
+        .action-option {
+            padding: 6px 0;
+            transition: background 0.2s;
+        }
+
+        .action-option.selected {
+            background-color: gold;
+            color: black;
+            font-weight: bold;
+        }
+
+        .action-option-title {
+            color: gold;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .question-box {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #2e2434;
+            border: 6px solid #c73625;
+            padding: 20px;
+            color: white;
+            font-family: 'Pixel', sans-serif;
+            text-align: center;
+            z-index: 1001;
+            border-radius: 12px;
+            width: 500px;
+            box-shadow: 0 0 10px black;
+            cursor: auto;
+        }
+
+        .question-box.hidden {
+            display: none;
+        }
+
+        .question-text {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .answer-input {
+            width: 80%;
+            padding: 8px;
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .timer {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: gold;
+        }
+
+        .submit-button {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: #c73625;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .submit-button:hover {
+            background-color: #e04e3d;
+        }
+
+        .item-menu {
+            position: fixed;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #2e2434;
+            border: 6px solid #c73625;
+            padding: 20px;
+            color: white;
+            font-family: 'Pixel', sans-serif;
+            text-align: center;
+            z-index: 1001;
+            border-radius: 12px;
+            width: 500px;
+            box-shadow: 0 0 10px black;
+            cursor: auto;
+        }
+
+        .item-menu h3 {
+            margin-top: 0;
+        }
+
+        .item-menu ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .item-menu li {
+            margin: 5px 0;
+        }
+
+        .item-menu li.selected {
+            background-color: #444;
+            color: white;
+        }
+
+        .item-menu button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .item-menu .selected {
+            background-color: gold;
+            color: black;
+        }
+
+        #item-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        #item-list {
+            flex: 1;
+        }
+
+        #item-image {
+            width: 10px;
+            /* Tamanho da imagem */
+            height: 10px;
+            /* Tamanho da imagem */
+            background-color: #666;
+            /* Cor de fundo, pode ser ajustada */
+        }
+    </style>
+    <script type="module" src="/src/index.ts"></script>
+</head>
+
+<body>
+    <div id="game"></div>
+    <div class="html-menu">
+        <div class="titulo-game">Space Brawlers</div>
+        <div class="menu-option selected" data-value="1">1 Jogador</div>
+        <div class="menu-option" data-value="2">2 Jogador</div>
+        <div class="menu-option" data-value="options">Opções</div>
+        <div class="menu-option" data-value="exit">Sair</div>
+        <div class="arrow"><img src="assets/utils/setaPixel.png" alt=""></div>
+    </div>
+
+    <div class="html-options hidden">
+        <div class="titulo-game">Opções</div>
+        <div class="menu-option selected" data-value="sons">Sons</div>
+        <div class="menu-option" data-value="records">Records</div>
+        <div class="menu-option" data-value="back">Sair</div>
+        <div class=".arrow-options2"><img src="assets/utils/setaPixel.png" alt=""></div>
+    </div>
+
+    <div class="action-menu hidden">
+        <div class="action-option-title">Jogador</div>
+        <div class="action-option selected" data-action="attack">Ataque</div>
+        <div class="action-option" data-action="defend">Defesa</div>
+        <div class="action-option" data-action="items">Itens</div>
+    </div>
+    <!-- Caixa de pergunta e resposta -->
+    <div id="question-container" class="question-box hidden">
+        <div id="question-text" class="question-text">Pergunta aqui</div>
+        <input type="text" id="answer-input" class="answer-input" placeholder="Digite a resposta..." />
+        <div id="timer" class="timer">30s</div>
+        <button id="submit-answer" class="submit-button">Responder</button>
+    </div>
+    <!-- Menu de Itens -->
+    <div id="item-menu" class="question-box hidden">
+        <div class="question-text">Seus Itens</div>
+        <div id="item-container">
+            <div id="item-list" style="margin: 10px 0;"></div>
+            <div id="item-image"></div>
+        </div>
+        <button id="close-item-menu" class="submit-button">Voltar</button>
+    </div>
+</body>
+
+</html>
